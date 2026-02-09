@@ -1,0 +1,279 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0b1020;
+  color: #f8fafc;
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.app-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.app-subtitle {
+  font-size: 0.95rem;
+  color: #cbd5f5;
+}
+
+.disclaimer {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  margin-top: 0.25rem;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.2fr);
+  gap: 1.25rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  border-radius: 0.9rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.65);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.18);
+  color: #bfdbfe;
+}
+
+.info-text {
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.section-body {
+  margin-top: 0.4rem;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+input[type="text"],
+select {
+  flex: 1;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: #020617;
+  color: #e5e7eb;
+  font-size: 0.84rem;
+}
+
+button {
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.55rem;
+  border: none;
+  font-size: 0.83rem;
+  font-weight: 500;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: white;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+.pill {
+  font-size: 0.72rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  color: #e5e7eb;
+}
+
+.metrics-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+
+.metric {
+  min-width: 90px;
+}
+
+.metric-label {
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+.metric-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.metric-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.08rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+}
+
+.metric-chip.low {
+  background: rgba(22, 163, 74, 0.18);
+  color: #bbf7d0;
+}
+
+.metric-chip.medium {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fed7aa;
+}
+
+.metric-chip.high {
+  background: rgba(220, 38, 38, 0.18);
+  color: #fecaca;
+}
+
+.chart-container {
+  width: 100%;
+  height: 260px;
+  margin-top: 0.6rem;
+}
+
+.small {
+  font-size: 0.78rem;
+}
+
+.recommendation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.4rem;
+}
+
+.recommendation-card {
+  border-radius: 0.7rem;
+  padding: 0.7rem 0.75rem;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.recommendation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.3rem;
+}
+
+.recommendation-symbol {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.recommendation-name {
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.reason-list {
+  margin: 0.25rem 0 0.1rem;
+  padding-left: 1rem;
+}
+
+.reason-list li {
+  font-size: 0.75rem;
+  margin-bottom: 0.15rem;
+}
+
+.education-topics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.education-topic {
+  font-size: 0.8rem;
+}
+
+.education-topic-title {
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+.education-topic ul {
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.education-topic li {
+  font-size: 0.76rem;
+  margin-bottom: 0.1rem;
+}
+
+.error {
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  color: #fecaca;
+}
+
+.status-text {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 880px) {
+  .grid-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
