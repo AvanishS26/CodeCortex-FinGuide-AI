@@ -33,36 +33,47 @@ function formatHistoryAndForecast(stockHistory, forecast) {
   return combined;
 }
 
-export function ForecastChart({ stockHistory, forecast, symbol }) {
+export function ForecastChart({ stockHistory, forecast, symbol, onGoToSearch }) {
   const data = formatHistoryAndForecast(stockHistory, forecast);
 
   if (!stockHistory || !forecast) {
-    return <p className="info-text small">Run a search to see the price history and an educational trend overlay.</p>;
+    return (
+      <div className="empty-state">
+        <p className="empty-state-title">No data yet</p>
+        <p className="empty-state-text">
+          Load a stock in the <strong>Look up stock</strong> tab first. Then you’ll see price history and a short-term trend line here.
+        </p>
+        {onGoToSearch && (
+          <button type="button" className="btn-secondary" onClick={onGoToSearch}>
+            Go to Look up stock
+          </button>
+        )}
+      </div>
+    );
   }
 
   return (
     <>
-      <p className="info-text small">
-        The blue line shows recent closing prices. The green dotted line extends a simple time-series model into the
-        next few days. This is an educational illustration only, not a prediction or guarantee.
+      <p className="info-text small chart-intro">
+        Solid line = past closing prices. Dotted line = educational trend projection (not a prediction).
       </p>
       <div className="chart-container">
         <ResponsiveContainer>
           <LineChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
-            <XAxis dataKey="date" tick={{ fontSize: 10 }} />
-            <YAxis tick={{ fontSize: 10 }} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+            <XAxis dataKey="date" tick={{ fontSize: 10, fill: "#64748b" }} />
+            <YAxis tick={{ fontSize: 10, fill: "#64748b" }} />
             <Tooltip
-              contentStyle={{ backgroundColor: "#020617", border: "1px solid #4b5563", fontSize: 11 }}
-              labelStyle={{ color: "#e5e7eb" }}
+              contentStyle={{ backgroundColor: "#fff", border: "1px solid #e2e8f0", fontSize: 11, borderRadius: "0.5rem", boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}
+              labelStyle={{ color: "#334155" }}
             />
             <Legend />
-            <Line type="monotone" dataKey="history" name="History" stroke="#60a5fa" dot={false} strokeWidth={1.8} />
+            <Line type="monotone" dataKey="history" name="History" stroke="#6366f1" dot={false} strokeWidth={1.8} />
             <Line
               type="monotone"
               dataKey="forecast"
               name="Trend Forecast"
-              stroke="#22c55e"
+              stroke="#10b981"
               strokeDasharray="5 4"
               dot={false}
               strokeWidth={1.6}

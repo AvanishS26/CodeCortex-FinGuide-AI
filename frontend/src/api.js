@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = "http://localhost:8001";
 
 async function handleResponse(res) {
   if (!res.ok) {
@@ -45,6 +45,15 @@ export async function fetchRecommendations(preferences) {
 export async function fetchEducation(context) {
   const url = context ? `${BASE_URL}/api/education?context=${encodeURIComponent(context)}` : `${BASE_URL}/api/education`;
   const res = await fetch(url);
+  return handleResponse(res);
+}
+
+export async function fetchTrendForecast(symbol, period = "5y", horizonDays = 30) {
+  const res = await fetch(
+    `${BASE_URL}/api/trend-forecast/${encodeURIComponent(symbol)}?period=${encodeURIComponent(
+      period
+    )}&horizon_days=${encodeURIComponent(horizonDays)}`
+  );
   return handleResponse(res);
 }
 

@@ -8,23 +8,27 @@ function riskClass(level) {
   return "medium";
 }
 
-export function RiskPanel({ risk }) {
+export function RiskPanel({ risk, onGoToSearch }) {
   if (!risk) {
     return (
-      <p className="info-text small">
-        After you load a symbol, you&apos;ll see a simple volatility-based risk snapshot here, along with an explanation
-        in plain language.
-      </p>
+      <div className="empty-state">
+        <p className="empty-state-title">No data yet</p>
+        <p className="empty-state-text">
+          Load a stock in the <strong>Look up stock</strong> tab to see a simple risk snapshot (volatility and return) here.
+        </p>
+        {onGoToSearch && (
+          <button type="button" className="btn-secondary" onClick={onGoToSearch}>
+            Go to Look up stock
+          </button>
+        )}
+      </div>
     );
   }
 
   return (
     <>
-      <p className="info-text small">
-        This panel summarizes how much the price has tended to move around recently, and how that translates into a very
-        simple risk label.
-      </p>
-      <div className="metrics-row">
+      <p className="info-text small">Simple view of recent price movement and a risk level based on volatility.</p>
+      <div className="metrics-row" style={{ marginTop: "0.75rem" }}>
         <div className="metric">
           <div className="metric-label">Risk level</div>
           <div className="metric-value">
@@ -40,12 +44,11 @@ export function RiskPanel({ risk }) {
           <div className="metric-value">{(risk.recent_return * 100).toFixed(2)}%</div>
         </div>
       </div>
-      <p className="info-text small" style={{ marginTop: "0.45rem" }}>
+      <p className="info-text small" style={{ marginTop: "0.75rem" }}>
         {risk.explanation}
       </p>
-      <p className="info-text small" style={{ marginTop: "0.25rem" }}>
-        <strong>How to read this:</strong> volatility is one way to think about risk, but not the only one. Use these
-        numbers as a starting point for questions, not as instructions.
+      <p className="info-text small" style={{ marginTop: "0.35rem" }}>
+        Use this as a starting point to ask questions, not as advice.
       </p>
     </>
   );

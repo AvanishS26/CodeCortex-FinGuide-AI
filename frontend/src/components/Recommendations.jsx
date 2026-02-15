@@ -25,32 +25,36 @@ export function Recommendations() {
 
   return (
     <>
-      <p className="info-text small">
-        Tell the system how you feel about risk and whether you&apos;re thinking more short-term or long-term. You&apos;ll
-        get a small set of example stocks and, more importantly, explanations of how the logic is thinking.
+      <p className="info-text intro-text">
+        Pick your risk preference and time horizon. We’ll show example stocks that match, with short explanations. For learning only.
       </p>
-      <form onSubmit={handleSubmit} style={{ marginTop: "0.4rem" }}>
-        <div className="input-row">
-          <select value={risk} onChange={(e) => setRisk(e.target.value)}>
-            <option value="Low">Low risk</option>
-            <option value="Medium">Medium risk</option>
-            <option value="High">High risk</option>
-          </select>
-          <select value={horizon} onChange={(e) => setHorizon(e.target.value)}>
-            <option value="Short-term">Short-term horizon</option>
-            <option value="Long-term">Long-term horizon</option>
-          </select>
-          <button type="submit" disabled={loading}>
-            {loading ? "Scoring..." : "Get examples"}
+      <form onSubmit={handleSubmit} className="suggestions-form">
+        <div className="input-row suggestions-row">
+          <div className="field-group-inline">
+            <label htmlFor="rec-risk" className="field-label">Risk</label>
+            <select id="rec-risk" value={risk} onChange={(e) => setRisk(e.target.value)} aria-label="Risk preference">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div className="field-group-inline">
+            <label htmlFor="rec-horizon" className="field-label">Horizon</label>
+            <select id="rec-horizon" value={horizon} onChange={(e) => setHorizon(e.target.value)} aria-label="Time horizon">
+              <option value="Short-term">Short-term</option>
+              <option value="Long-term">Long-term</option>
+            </select>
+          </div>
+          <button type="submit" disabled={loading} className="btn-green align-self-end">
+            {loading ? "Loading…" : "Get suggestions"}
           </button>
         </div>
       </form>
-      {error && <div className="error">{error}</div>}
+      {error && <div className="error" role="alert">{error}</div>}
       {data && (
         <>
-          <p className="status-text">
-            Suggestions are drawn from a small, fixed universe (e.g. AAPL, MSFT, TSLA, JPM, JNJ, WMT) and scored using
-            simple rules. They are not recommendations to buy or sell anything.
+          <p className="info-text small" style={{ marginBottom: "0.5rem" }}>
+            Examples from a small set of stocks. Not recommendations to buy or sell.
           </p>
           <div className="recommendation-list">
             {data.recommendations.map((rec) => (

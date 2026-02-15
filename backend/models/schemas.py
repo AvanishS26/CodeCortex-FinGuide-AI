@@ -40,6 +40,28 @@ class ForecastResponse(BaseModel):
     )
 
 
+class TrendForecastPoint(BaseModel):
+    """Single point in trend forecast with optional confidence band."""
+    date: date
+    value: float
+    lower: Optional[float] = None
+    upper: Optional[float] = None
+
+
+class TrendForecastResponse(BaseModel):
+    """Response from the Prophet-based trend forecaster model."""
+    symbol: str
+    period_used: str
+    horizon_days: int
+    history: List[PricePoint]
+    forecast: List[TrendForecastPoint]
+    insights: str
+    disclaimer: str = Field(
+        default="Trend forecasts from this model are for educational exploration only "
+        "and are not financial advice or trading signals."
+    )
+
+
 class RiskLevel(str, Enum):
     low = "Low"
     medium = "Medium"

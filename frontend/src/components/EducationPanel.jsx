@@ -36,21 +36,19 @@ export function EducationPanel() {
 
   return (
     <>
-      <p className="info-text small">
-        Use this panel to pause and explore concepts like volatility, risk, trends, and diversification. The goal is to
-        understand <em>why</em> metrics matter, not just to see numbers.
+      <p className="info-text intro-text">
+        Learn why metrics like volatility and risk matter. Pick a topic below to read short, plain-language explanations.
       </p>
+      <p className="field-label" style={{ marginTop: "0.75rem", marginBottom: "0.35rem" }}>Choose a topic</p>
       <div className="pill-row">
         <button
           type="button"
-          className="pill"
+          className={`pill ${context === "" ? "pill-selected" : ""}`}
           onClick={() => {
             setContext("");
             loadEducation("");
           }}
-          style={{
-            background: context === "" ? "rgba(37,99,235,0.25)" : "transparent",
-          }}
+          aria-pressed={context === ""}
         >
           Overview
         </button>
@@ -58,20 +56,18 @@ export function EducationPanel() {
           <button
             key={c.id}
             type="button"
-            className="pill"
+            className={`pill ${context === c.id ? "pill-selected" : ""}`}
             onClick={() => {
               setContext(c.id);
               loadEducation(c.id);
             }}
-            style={{
-              background: context === c.id ? "rgba(37,99,235,0.25)" : "transparent",
-            }}
+            aria-pressed={context === c.id}
           >
             {c.label}
           </button>
         ))}
       </div>
-      {loading && <div className="status-text">Loading educational content…</div>}
+      {loading && <div className="loading-inline" aria-live="polite"><span className="spinner" /> Loading…</div>}
       {error && <div className="error">{error}</div>}
       {data && (
         <div className="education-topics">
@@ -88,9 +84,8 @@ export function EducationPanel() {
           ))}
         </div>
       )}
-      <p className="info-text small" style={{ marginTop: "0.4rem" }}>
-        Content is simplified and designed for learning. It does not account for your personal situation and is not
-        financial advice.
+      <p className="info-text small" style={{ marginTop: "0.75rem" }}>
+        Simplified for learning. Not personal or financial advice.
       </p>
     </>
   );

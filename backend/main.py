@@ -14,7 +14,15 @@ from models.schemas import (
     RecommendationsResponse,
     EducationContext,
     EducationResponse,
+    TrendForecastResponse,
 )
+
+try:
+    from services.trend_forecast_service import get_trend_forecast
+    _TREND_FORECAST_AVAILABLE = True
+except ModuleNotFoundError:
+    get_trend_forecast = None
+    _TREND_FORECAST_AVAILABLE = False
 
 app = FastAPI(
     title="FinGuide AI API",
@@ -73,6 +81,29 @@ def forecast_symbol(symbol: str, period: str = "3mo", horizon_days: int = 7):
             detail="Unable to generate forecast right now. Please try again later.",
         )
     return forecast
+
+
+@app.get("/api/trend-forecast/{symbol}", response_model=TrendForecastResponse)
+def trend_forecast_symbol(symbol: str, period: str = "5y", horizon_days: int = 30):
+    """
+    Run the Prophet-based trend forecaster for the given symbol.
+    Uses longer history (1y, 2y, or 5y) and returns forecast with insights.
+    """
+    if not _TREND_FORECAST_AVAILABLE:
+        raise HTTPException(
+            status_code=503,
+            detail="Trend forecast is unavailable: install prophet, e.g. pip install prophet",
+        )
+    try:
+        result = get_trend_forecast(symbol=symbol, period=period, horizon_days=horizon_days)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to run trend forecast right now. Please try again later.",
+        )
+    return result
 
 
 @app.get("/api/risk/{symbol}", response_model=RiskResponse)
